@@ -1,0 +1,114 @@
+# Forecasting the next IBEX 35 close
+
+[Interactive results](https://storstark3000.github.io/ibex35-forecasting/) · [Research notebooks](README.md#research-path)
+
+## 1. Define the question before choosing models
+
+At the end of session $t$, forecast the price index at the close of the next trading session. Friday's target is the next exchange session, which can fall after Monday. Forecasts are updated daily as new observations become available. The target excludes reinvested ordinary dividends.
+
+The main question is whether choosing models for the **index as a whole** improves on choosing the most accurate model **for each stock**. Errors can cancel. For example, two equally weighted stocks with return errors of +1% and −1% give zero aggregate error. Two smaller errors of +0.4% each leave an index error of +0.4%. This illustrative example explains why individual and joint choices can differ.
+
+## 2. Keep the two experiments separate
+
+| Design | Selection | Evaluation | Purpose |
+|---|---|---|---|
+| Direct index | First 155 of 255 dates, starting 30 Dec 2025 | Final 100, 10 Aug to 28 Dec 2026 | Compare lookbacks and input sets |
+| Constituents | 60 dates, 10 Oct 2025 to 6 Jan 2026 | 7 Jan to 3 Jul and 6 Jul to 28 Dec 2026, 125 each | Compare model assignments |
+
+The direct study also describes the full 255 days. Its last-close MAE of 154.20 differs from 155.10 on the 250 constituent test days because the start dates differ. Compare methods within the same dates. Earlier work examined these periods before the extensions were designed. This is retrospective evidence.
+
+## 3. Assemble and check the inputs
+
+The direct series contains 764 sessions from 2 January 2024 through 28 December 2026. Match [Yahoo Finance ^IBEX](https://finance.yahoo.com/quote/%5EIBEX/history/) dates to exchange sessions, check chronological uniqueness, missing values and OHLC ranges, and reconcile closes with the original close-only extract. OHLC means open, high, low and close. A trailing feature ends at the previous session. No target-day price enters the predictors.
+
+The constituent extract covers 400 sessions beginning 6 June 2025, including 90 history days before 310 targets. Madrid-listed stock inputs use vendor OHLC without dividend adjustment. The Aena split predates selection and the provider already reflects the new scale. The universe contains 36 distinct names and 35 active constituents per day.
+
+Cross-check 311 closing dates for all 36 names, including the first lag. There were 31 differences on [2 March 2026](https://www.bolsasymercados.es/descargas/boletines/madrid/2026/03/02/1_7_0_20260302.pdf). Retain that day. Use BME for observed stock closes and basket reference prices, and keep one consistent vendor OHLC stream as predictor input. This choice avoids silently switching feature sources on a difficult day. Revised vendor history may differ from contemporaneous observations.
+
+## 4. Establish transparent benchmarks
+
+Let $I_t$ be today's index close. The driftless forecast is $\hat I_{t+1}=I_t$. The drift forecast adds the average of $w$ previous changes.
+
+$$
+\hat I_{t+1}=I_t+\frac{I_t-I_{t-w}}{w}
+$$
+
+A 250-change estimate consumes 251 closes. On the 255 direct dates the last close scored 154.1976 MAE and the 250-change drift scored 155.4187. These cheap baselines show whether additional complexity improves the stated loss. Neither is eligible to win a stock assignment.
+
+## 5. Generate one-step forecasts
+
+The direct grid contains 28 rows in [windows.csv](windows.csv). One last-close row, three drift windows and eight model variants at 60, 125 and 250. Compare each method using exactly the same targets. Choose by first-period MAE, then hold the choice fixed. The last close won the first 155 and scored 148.334 on the remaining 100.
+
+- [TimesFM 2.5](https://huggingface.co/google/timesfm-2.5-200m-pytorch/tree/1d952420fba87f3c6dee4f240de0f1a0fbc790e3), [Chronos 2](https://huggingface.co/amazon/chronos-2/tree/e19c427c73837c00b5e932da5fbfede2929677ce) and [Moirai 2.0 R-small](https://huggingface.co/Salesforce/moirai-2.0-R-small/tree/5e57b910cf821c72bf397d2af976959fec294f3b) use rolling close histories without local fine-tuning. Moirai uses its median forecast.
+- [Kronos-small](https://huggingface.co/NeoQuasar/Kronos-small/tree/901c26c1332695a2a8f243eb2f37243a37bea320) uses historical OHLC and calendar information. Only the scheduled date is supplied for the target. Missing volume and amount inputs are zero. Greedy decoding uses top-k of one and one sample.
+- Random Forest and XGBoost predict the next change, added to the latest close. Fit on trailing labelled examples whose outcomes are already known. Close features include returns, momentum, volatility and distance to moving averages. OHLC adds gaps, ranges and extremes. Compare each tree family with and without those fields to study input effects. Kronos versus a close-only model confounds architecture and information.
+- The direct experiment used 64 trees, seed 42, Random Forest depth 5 and XGBoost depth 2 with learning rate 0.04. For the constituent experiment both tree families used 32 trees and OHLC features, depths 4 and 2 respectively, with XGBoost learning rate 0.05. Random Forest used a minimum leaf size of five and feature fraction 0.8. XGBoost used minimum child weight five and L2 coefficient five.
+
+For the constituent study, 60 prior observations for foundation models and 60 labelled training examples for trees are separate from the **60 scored forecasts** used for choosing assignments. Tree features can require 21 preceding closes, extending raw history to 81 sessions. Model identities are frozen after selection. Daily histories and rolling fits continue to update.
+
+## 6. Reconstruct the index before judging forecasts
+
+Start with [September 2025 eligible shares](https://www.bolsasymercados.es/dam/descargas/indices/notices/index-manager/aviso-gestor-indices-19-25-es.pdf). Subsequent historical SIX files were incomplete. Approximate eligible shares at each review using admitted shares from the Thursday bulletin before the Friday adjustment multiplied by the announced free-float factor. Hold share counts until the next applicable revision, with membership determined by [BME notices](https://www.bolsasymercados.es/es/bme-exchange/indices/avisos.html). Prices move daily, so weights change even when share counts stay fixed. Future realised returns are never fitted to infer weights.
+
+For stock $i$, let $Q_i$ be effective shares and $B_i$ the previous close less any applicable special distribution. There are three special-dividend adjustments. Inactive stocks have zero shares. Compute
+
+$$
+w_i=\frac{Q_i B_i}{\sum_j Q_j B_j},\qquad
+\hat I_{t+1}=I_t\left[1+\sum_i w_i\left(\frac{\hat P_{i,t+1}}{B_i}-1\right)\right].
+$$
+
+For example, a 10% weight and a forecast return of 2% contribute 0.2% of the previous index level if all other returns are flat. The calculation equals the ratio of predicted to reference capitalisation multiplied by the prior close.
+
+Replace forecasts with realised stock prices solely to diagnose tracking error. The test reconstruction MAE was approximately 0.058 points. This small residual can matter for very narrow differences. It is neither a confidence bound nor a prediction score.
+
+## 7. Select and freeze assignments
+
+**Individual.** For each security, choose the lowest mean absolute closing-price error in euros over the 60 selection forecasts. The six candidates are the four foundation models and two tree families. Apply the same stock-level rule to a later entrant. TRE had no weight during selection. It retained TimesFM 2.5 from that initial comparison when it entered on 21 December 2026.
+
+**Joint.** Reuse the same forecast matrix. For assignment vector $a$, minimise
+
+$$
+L(a)=\frac{1}{60}\sum_{d=1}^{60}|\hat I_d(a)-I_d|.
+$$
+
+Start from the individual winners, each uniform assignment and random assignments to make 20 starts. For each of ten visit orders, hold the other stocks fixed while evaluating all candidates for one active stock. Accept an improvement, continue through the order and repeat until no single substitution helps. The original implementation used random seeds 20261229 and 20261230 for search construction. Choose the run by selection MAE alone. A local minimum need not be globally optimal.
+
+There were 79 distinct final assignments across 200 runs. Run 54 started from uniform Random Forest and used the first random permutation. It made 50 updates in five passes, changing 25 final choices from the individual solution. With its start fixed, varying order gave eventual test MAEs from 154.42 to 157.89. Holding the order and varying the start gave 154.18 to 158.84. These ranges diagnose instability. Choosing the lowest later score would leak test information.
+
+## 8. Score the frozen choices and stress-test the conclusion
+
+With error $e_d=\hat I_d-I_d$, MAE is the mean of $|e_d|$, RMSE is the square root of the mean of $e_d^2$, and bias is the mean of $e_d$. MAE is in index points and less sensitive to extreme misses than RMSE.
+
+| Period | Individual MAE | Joint MAE | Relative reduction |
+|---|---:|---:|---:|
+| Selection | 90.31 | 81.65 | 9.60% |
+| First 125 | 160.64 | 159.87 | 0.48% |
+| Last 125 | 149.41 | 148.97 | 0.29% |
+| All 250 test days | 155.02 | 154.42 | 0.39% |
+
+Compute percentages from unrounded values as $100(1-MAE_{joint}/MAE_{reference})$. Joint won 121 days against individual. Uniform Random Forest scored 152.76 MAE. The last close scored 202.64 RMSE against joint's 204.38. The preferred method can depend on the cost of large errors.
+
+For each paired day compute $|e_{reference}|-|e_{joint}|$. Resample contiguous blocks of those differences with replacement, wrapping around the end and trimming to the original length. Use 10,000 replicates and the 2.5th and 97.5th percentiles of mean savings. The five-day interval against individual is about −4.62 to +6.07 points. Blocks of 1, 3, 10 and 20 also span zero. Pairing preserves common market shocks. Blocks allow short dependence but do not guarantee stability across regimes. The intervals condition on the chosen assignments and omit selection uncertainty and multiplicity.
+
+Chronos 2 was released on 20 October 2025 and the checkpoint dates from 5 November, after selection started. Removing it changes joint MAE to 155.37 versus 154.32 individually. The sign reversal limits any claim of superiority.
+
+## 9. Keep later releases exploratory
+
+[TimesFM 3](https://github.com/google-research/timesfm/releases) was released on 28 August 2026. Its training sources lack a verified common cutoff. [Chronos 3 Base](https://huggingface.co/amazon/chronos-3-base/blob/main/TRAINING_DATA.md) reports a January 2025 training cutoff but was released on 6 December 2026. Availability and training dates answer different questions.
+
+The [common 15 days](common.csv) start on 7 December. TimesFM 3 at 60 closes scored 110.58 against 127.69 for the last close. On [85 days after the Google release](google.csv), the same window scores 168.33 against 161.19. The window and period matter. Fifteen observations offer little protection against one or two unusual days. The [full retrospective panel](later_models.csv) is excluded from principal comparisons.
+
+## 10. Place the design in the literature
+
+- [Early prediction of Ibex 35 movements](https://onlinelibrary.wiley.com/doi/full/10.1002/for.2933) uses information within a session to classify its eventual movement, including threshold-based outcomes. We share the market but stop inputs at the preceding close and score a continuous level. Classification accuracy cannot be compared numerically with point MAE.
+- [Evaluating the Chronos Foundation Model for Daily Stock Index Forecasting](https://aisel.aisnet.org/isd2014/proceedings2025/datascience/18/) studies rolling Nasdaq-100 and S&P 500 forecasts from 1995 to early 2025, including zero-shot and fine-tuned variants and trading simulations. We use zero-shot foundation models on a shorter Spanish sample and examine aggregation. Forecast accuracy alone does not establish trading value.
+- [Cai, Kyaw and Zhang (2012)](https://www.sciencedirect.com/science/article/pii/S0165176512000304) compare direct FTSE 100 return forecasts with forecasts built from constituent returns using AR–GARCH models. Our direct and uniform controls follow a similar comparison. We convert returns into an IBEX closing level and also search for heterogeneous assignments under aggregate absolute loss.
+- [Improving out-of-sample forecasts of stock price indexes with forecast reconciliation and clustering](https://doi.org/10.1080/14697688.2024.2412687) studies hierarchical reconciliation and clustered structures for the Dow Jones Industrial Average. Both designs exploit related stocks. Here aggregation follows the estimated basket and the optimisation changes model identities. We do not estimate clusters or reconcile forecasts across hierarchy levels.
+
+These studies motivate comparisons. Their markets, horizons and losses differ, so their published performance is not a benchmark score for this dataset.
+
+## 11. Reproduce and extend
+
+Run **python verify.py** and then notebooks 01 through 05 from the repository root. They use the seven public aggregate CSVs to reproduce comparisons and check interval arithmetic. They cannot reconstruct a day-level bootstrap or rerun model fitting. See [the README](README.md) for dependencies and source terms.
+
+A full replication requires licensed point-in-time OHLC, historical exchange bulletins, review notices, special distributions, frozen model revisions and the per-date forecast matrix. Archive each vintage, verify the realised reconstruction first, fix the candidate set and selection rule, and reserve genuinely new sessions before claiming prospective performance.
