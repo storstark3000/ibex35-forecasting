@@ -25,13 +25,17 @@ Joint selection cut mean absolute error by **9.60% during selection and 0.39% du
 
 EUR/USD and €STR reduced MAE from 162.14 to 159.96 for Chronos 2 and from 158.19 to 156.07 for Moirai. Both five-day block intervals include zero. Both gains reversed over the final 100 dates. The last close remained ahead at 154.20 over all 255 dates.
 
+7. [Market breadth](07_breadth.ipynb) · [Interactive results](https://storstark3000.github.io/ibex35-forecasting/#breadth) · [Aggregate data](breadth.csv)
+
+Breadth reduced Chronos 2 MAE from 162.14 to 161.73 points but raised Moirai MAE from 158.19 to 168.27. Chronos 2 saved 1.88 points in the first 155 sessions and lost 1.86 in the final 100. The return gap was its best new input at 160.18, with a five-day block interval for savings of −2.08 to +6.79. None of the new variants beat the last close at 154.20 or improved on the prior EUR/USD and €STR pair for the same model across 255 sessions.
+
 ## Reproduce the public analysis
 
 Open [index.html](index.html) locally with JavaScript enabled. The site works offline. GitHub Pages serves the root of main.
 
-With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from eight CSV files. For the notebooks, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
+With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from nine CSV files. For the notebooks, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
 
-These six English notebooks reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
+These seven English notebooks reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
 
 MAE averages absolute errors. RMSE takes the square root of the average squared error. Bias averages forecast minus actual. Savings subtract joint MAE from reference MAE. The original circular paired bootstrap used 10,000 resamples at block lengths 1, 3, 5, 10 and 20. Intervals do not adjust for multiple comparisons or model search.
 

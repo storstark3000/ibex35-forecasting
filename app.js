@@ -26,14 +26,16 @@ function windows(file,p,m){
 panel('win',{Period:{total_:'255 sessions',selection_:'First 155',test_:'Last 100'},Metric:metrics},(p,m)=>windows('windows',p,m));
 panel('modern',{Sample:{common:'Both · 15',google:'Google · 85',later_models:'Retrospective · 255'},Metric:metrics},(f,m)=>windows(f,f==='later_models'?'total_':'',m));
 
-function external(model,period,mode) {
- const rows=D.covariates.filter(x=>x.model===model && x.period===period);
+function external(model,period,mode,file="covariates") {
+ const rows=D[file].filter(x=>x.model===model && x.period===period);
  const labels={ESTR:'€STR','EUR/USD + ESTR':'EUR/USD + €STR',Base:'Base',Intercept:'Mean only'};
  const intervals=mode==='interval';
- return ['covariates',intervals?'MAE saved vs the unmodified model · 95% paired interval, five-day blocks. Positive favours the new inputs.':'Index points · Lower MAE and RMSE are better. Bias is signed. Bar length shows magnitude.',
+ return [file,intervals?'MAE saved vs the unmodified model · 95% paired interval, five-day blocks. Positive favours the new inputs.':'Index points · Lower MAE and RMSE are better. Bias is signed. Bar length shows magnitude.',
  intervals?['Inputs','Saved','Lower','Upper']:['Inputs','MAE','RMSE','Bias'],
  rows.map(r=>[labels[r.inputs]||r.inputs,...(intervals?[r.saving_base,r.low_5,r.high_5]:[r.mae,r.rmse,r.bias])]),false];
 }
 const views={error:'Errors',interval:'Savings and 95% interval'};
 panel('external',{Model:{'Chronos 2':'Chronos 2','Moirai 2.0':'Moirai 2.0','TimesFM 2.5 XReg':'TimesFM 2.5 XReg','TimesFM 2.5 Ridge':'TimesFM 2.5 Ridge'},Period:{full:'All 255',first155:'First 155',last100:'Last 100'},View:views},external);
 panel('externalLater',{Sample:{c15:'Chronos 3 · 15',t15:'TimesFM 3 · 15',t85:'TimesFM 3 · 85',c255:'Chronos 3 · 255',t255:'TimesFM 3 · 255'},View:views},(s,v)=>external(s[0]==='c'?'Chronos 3 Base':'TimesFM 3',s.endsWith('15')?'common15':s.endsWith('85')?'google85':'full',v));
+
+panel('breadthResults',{Model:{'Chronos 2':'Chronos 2','Moirai 2.0':'Moirai 2.0'},Period:{full:'All 255',first155:'First 155',last100:'Last 100'},View:views},(model,period,mode)=>external(model,period,mode,'breadth'));

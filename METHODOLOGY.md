@@ -109,7 +109,7 @@ These studies motivate comparisons. Their markets, horizons and losses differ, s
 
 ## 11. Reproduce and extend
 
-Run **python verify.py** and then notebooks 01 through 06 from the repository root. They use the eight public aggregate CSVs to reproduce comparisons and check interval arithmetic. They cannot reconstruct a day-level bootstrap or rerun model fitting. See [the README](README.md) for dependencies and source terms.
+Run **python verify.py** and then notebooks 01 through 07 from the repository root. They use the nine public aggregate CSVs to reproduce comparisons and check interval arithmetic. They cannot reconstruct a day-level bootstrap or rerun model fitting. See [the README](README.md) for dependencies and source terms.
 
 A full replication requires licensed point-in-time OHLC, historical exchange bulletins, review notices, special distributions, frozen model revisions and the per-date forecast matrix. Archive each vintage, verify the realised reconstruction first, fix the candidate set and selection rule, and reserve genuinely new sessions before claiming prospective performance.
 
@@ -162,3 +162,28 @@ On the 15 common dates the EUR/USD and €STR pair changed MAE for Chronos 3 Bas
 ### Next test
 
 Keep new results separate from the historical comparison. Freeze the timing rule and focal pair before observing new sessions, record forecasts at issuance, and evaluate after maturity. A five-session return target would be a different experiment with overlapping targets. Neither live tracking nor a five-day horizon was introduced here.
+ 
+## 13. Market breadth and the return gap
+
+[Interactive panel](https://storstark3000.github.io/ibex35-forecasting/#breadth) · [Executed analysis](07_breadth.ipynb) · [Aggregate results](breadth.csv)
+
+### Motivation and data
+
+The index can rise even if fewer than half of its stocks advance. We observed this on nine of the 127 positive origins preceding the 255 targets. The question is whether participation across the basket helps predict the next close. [Research on breadth across markets and industries](https://www.sciencedirect.com/science/article/pii/S0264999319312982) motivates the question. It does not establish one-day predictability for this index.
+
+We extended the BME close history with 196 daily Madrid bulletins, from [6 January](https://www.bolsasymercados.es/descargas/boletines/madrid/2025/01/06/1_7_0_20250106.pdf) to [9 October 2025](https://www.bolsasymercados.es/descargas/boletines/madrid/2025/10/09/1_7_0_20251009.pdf). Their last day overlaps the previous extract. All 35 overlapping closes agreed. [March](https://www.bolsasymercados.es/dam/descargas/indices/notices/technical-advisory-committee/aviso-comite-ibex-03-25.pdf), [June](https://www.bolsasymercados.es/dam/descargas/indices/notices/technical-advisory-committee/aviso-comite-ibex-06-25.pdf) and [September](https://www.bolsasymercados.es/dam/descargas/indices/notices/technical-advisory-committee/aviso-comite-ibex-09-25.pdf) reviews support the unchanged early membership. For later dates use each session's active basket, including the December 2026 replacement. Aena changed security identifier and split ten for one on 19 June 2025. Divide earlier closes by ten. Use the three special distributions described above when constructing reference prices. The older extension uses split-adjusted price changes and does not claim complete event-level reconstruction beyond the documented adjustments.
+
+### Features and inference
+
+1. **Breadth.** Divide the count of active stocks closing above their previous reference by 35 and multiply by 100. Flat stocks count in the denominator only. This is the focal hypothesis.
+2. **Return gap.** Subtract the simple average of the 35 stock returns from the index's daily simple return and multiply by 100. This signed percentage-point gap captures divergence between capitalisation weights and equal weights. It is an imperfect proxy for concentration.
+3. **Rate change.** Difference consecutive lagged €STR levels in percentage points and multiply by 100 to get basis points. Retain the previous study's publication buffer. A repeated observation yields zero change.
+4. **Combinations.** Compare breadth plus gap and then both with the rate change. Each model also has its unchanged close-only control and the last-close reference.
+
+Use only data through the forecast origin after daily closes are available. The first 250-feature context starts on 7 January 2025. No target-day membership, close or interest rate is supplied. The previous day's bulletin must be available, so the design makes no claim of execution at a specific clock time. Reuse the historical-input paths for Chronos 2 and Moirai, disabling cross-learning and keeping separate variates respectively. Each model was run again without additional inputs. Both reproduced the prior 255 base forecasts exactly.
+
+### Evidence
+
+Breadth reduced Chronos 2 MAE from 162.14 to 161.73 points but raised Moirai MAE from 158.19 to 168.27. Chronos 2 saved 1.88 points in the first 155 sessions and lost 1.86 in the final 100. The return gap was its best new input at 160.18, with a five-day block interval for savings of −2.08 to +6.79. None of the new variants beat the last close at 154.20 or improved on the prior EUR/USD and €STR pair for the same model across 255 sessions.
+
+The first 155 and final 100 dates diagnose stability. Intervals use the paired circular procedure in section 12. Positive values favour the variant. The sample was already known, and these intervals do not account for the search across feature sets. No real-time forecast service was activated.

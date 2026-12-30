@@ -6,7 +6,7 @@ from math import isclose, isfinite
 
 root = Path(__file__).resolve().parent
 data = {}
-for name in 'constituents common covariates joint_selection google intervals later_models windows'.split():
+for name in 'breadth constituents common covariates joint_selection google intervals later_models windows'.split():
     with (root / (name + '.csv')).open(encoding='utf8') as stream:
         rows = list(csv.DictReader(stream))
     for row in rows:
@@ -30,8 +30,9 @@ for row in data['intervals']:
     period = row['period']
     gap = mae(period, row['reference']) - mae(period, row['method'])
     assert isclose(gap, row['saving'], abs_tol=1e-8)
-for row in data['covariates']:
-    group = [r for r in data['covariates'] if r['model'] == row['model'] and r['period'] == row['period']]
+for row in data['covariates'] + data['breadth']:
+    collection = 'breadth' if row['panel']=='Breadth' else 'covariates'
+    group = [r for r in data[collection] if r['model'] == row['model'] and r['period'] == row['period']]
     for key, label in [('saving_base', 'Base'), ('saving_walk', 'Last close')]:
         reference, = [r['mae'] for r in group if r['inputs'] == label]
         assert isclose(reference - row['mae'], row[key], abs_tol=1e-8)
