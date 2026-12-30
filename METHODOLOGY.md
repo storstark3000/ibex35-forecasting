@@ -109,6 +109,56 @@ These studies motivate comparisons. Their markets, horizons and losses differ, s
 
 ## 11. Reproduce and extend
 
-Run **python verify.py** and then notebooks 01 through 05 from the repository root. They use the seven public aggregate CSVs to reproduce comparisons and check interval arithmetic. They cannot reconstruct a day-level bootstrap or rerun model fitting. See [the README](README.md) for dependencies and source terms.
+Run **python verify.py** and then notebooks 01 through 06 from the repository root. They use the eight public aggregate CSVs to reproduce comparisons and check interval arithmetic. They cannot reconstruct a day-level bootstrap or rerun model fitting. See [the README](README.md) for dependencies and source terms.
 
 A full replication requires licensed point-in-time OHLC, historical exchange bulletins, review notices, special distributions, frozen model revisions and the per-date forecast matrix. Archive each vintage, verify the realised reconstruction first, fix the candidate set and selection rule, and reserve genuinely new sessions before claiming prospective performance.
+
+
+## 12. External covariates and the one-day forecast
+
+[Open the interactive experiment](https://storstark3000.github.io/ibex35-forecasting/#covariates) · [Read the executed notebook](06_covariates.ipynb) · [Download the aggregate rows](covariates.csv)
+
+### Question and information set
+
+Can external information improve a foundation model facing the same 255 one-step targets as before? The original project proposed the EUR/USD reference rate and the euro short-term rate (€STR). This extension uses that pair as its focal comparison. We also try each input separately, EUR/GBP as a third currency signal, and all three together. These choices were made after studying this historical sample. They are exploratory, including the focal pair.
+
+The currency series are USD or GBP per euro. Exchange rates may capture changes in the euro's external value and sterling exposure. €STR is a proxy for overnight funding conditions. These are possible mechanisms, not evidence that these variables cause index changes. The test focuses on the direct IBEX price index, with 250 historical closes per forecast. It leaves the constituent assignments unchanged. We keep the original period, forecast horizon and closing-level loss to isolate the changed inputs.
+
+### Data and publication lags
+
+We retrieved daily observations for 1 December 2023 through 28 December 2026 using the ECB Data Portal. Extra history supplies the first lags.
+
+| Feature | ECB series | Transformation |
+|---|---|---|
+| EUR/USD | [EXR.D.USD.EUR.SP00.A](https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2023-12-01&endPeriod=2026-12-28&format=csvdata) | 100 times the log ratio of consecutive aligned rates |
+| EUR/GBP | [EXR.D.GBP.EUR.SP00.A](https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?startPeriod=2023-12-01&endPeriod=2026-12-28&format=csvdata) | Same transformation |
+| €STR | [EST.B.EU000A2X2A25.WT](https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=2023-12-01&endPeriod=2026-12-28&format=csvdata) | Rate in percentage points, labelled ESTR in the CSV |
+
+Source: European Central Bank. Transformations and calculations are our own. The [ECB reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) are usually available in the afternoon. To avoid relying on a particular intraday release time, each origin uses only the last currency observation strictly before that origin date. [€STR](https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html) describes transactions from the preceding TARGET business day. We use the second most recent observation strictly before the origin for an additional release buffer. For a Monday origin without holidays, the currency observation is Friday's and the rate observation is Thursday's. A repeated FX observation implies zero change. No future FX or interest-rate path is supplied. The downloaded series may include revisions and the lags can discard useful recent signals.
+
+### Which model saw which variables?
+
+- **Chronos 2 and Chronos 3 Base.** Pass the aligned history through past covariates. Request the median and disable cross-learning across forecast origins.
+- **Moirai 2.0 R-small.** Pack each variable as a separate series in the same example, using the same time indices and distinct variable identifiers. Left-pad each 250-observation series to 256, mask padding and take the next-step median at the final target patch. This is a custom application of the Uni2TS module.
+- **TimesFM 2.5 XReg.** Forecast the univariate history and use the official TimesFM XReg regression on its within-context historical errors. Fit separately per origin using 218 residuals after the first 32 observations. Lag features one position relative to the response, so the final regressor is already known at forecast time. Use ridge penalty 10 and per-instance target normalisation. Batching the base forecasts saves work. Regressions are never fitted jointly across forecast dates. An intercept-only control adds the mean within-context residual.
+- **TimesFM 2.5 Ridge.** A separate external adjustment trained on the previous 250 realised one-step errors. Standardise regressors on those past examples, centre the errors, fit a ridge penalty of 10 and restore the intercept. Generate 505 base forecasts to obtain the extra 250 calibration errors. This procedure consumes more raw history than XReg. The separate mean-error control estimates the effect of calibration alone. Neither correction changes the neural weights.
+- **TimesFM 3.** Supply the same historical features through its past-only interface. No future-day input is used.
+- **Kronos-small.** Its market fields have specific meanings. We did not place FX or rates into volume, turnover or price fields. It is absent from this experiment. The tree benchmarks and constituent search were not retuned.
+
+### Interpretation and checks
+
+We matched target dates, observed closes, last-close forecasts and the unmodified model outputs to the previous 250-context runs. The first 155 and final 100 dates diagnose stability. No replacement model was selected using the final 100. For each variant we report MAE, RMSE, signed bias, savings versus the base model and versus the last close, and counts of strictly smaller absolute error versus the base. Divide savings by base MAE to obtain the relative gain. The column without_best drops the single most favourable paired day for each variant separately.
+
+Each resample draws circular contiguous blocks of paired errors, with replacement and truncation to the sample length. We use 10,000 resamples for block lengths 1, 5 and 10, fixing the seed at 20261229 plus block length. The main view reports the 2.5th and 97.5th percentiles for five-day blocks. The walk bounds compare directly against the last close. No adjustment for multiple testing was applied. A small positive saving alone does not demonstrate a persistent edge.
+
+EUR/USD and €STR reduced MAE from 162.14 to 159.96 for Chronos 2 and from 158.19 to 156.07 for Moirai. Both five-day block intervals include zero. Both gains reversed over the final 100 dates. The last close remained ahead at 154.20 over all 255 dates.
+
+TimesFM 2.5 had MAE 157.57 without external inputs. Adding the pair increased it to 166.28 with the rolling Ridge correction and 541.62 with within-context XReg. Even the XReg mean-error control reached 308.32. For the 22 June 2026 target the lagged rate was roughly 73 standard deviations from the preceding 218-observation mean. The regression extrapolated far outside the recent range. The pair produced a 17,674-point absolute miss. Removing that date still leaves MAE 474.17. We retained the original forecast. On 14 checks across two input sets, including the three largest misses of each, the batched calculation matched the official single-origin interface within 0.01 points. This is a failure of this configuration and target scaling, not a general claim about the model.
+
+### Separate later-release appendix
+
+On the 15 common dates the EUR/USD and €STR pair changed MAE for Chronos 3 Base from 142.53 to 137.98 and for TimesFM 3 from 114.12 to 123.68. Across the 85 post-release dates for Google, the same comparison moved TimesFM 3 from 159.42 to 161.17. These samples are too short to establish a reliable advantage.
+
+### Next test
+
+Keep new results separate from the historical comparison. Freeze the timing rule and focal pair before observing new sessions, record forecasts at issuance, and evaluate after maturity. A five-session return target would be a different experiment with overlapping targets. Neither live tracking nor a five-day horizon was introduced here.

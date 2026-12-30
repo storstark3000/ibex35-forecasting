@@ -21,13 +21,17 @@ Joint selection cut mean absolute error by **9.60% during selection and 0.39% du
 4. [Constituents](04_constituents.ipynb) · Multiply the previous close by one plus the weighted sum of forecast returns. Historical weights are estimates. Corporate actions and membership changes matter. Candidate models include TimesFM 2.5, Chronos 2, Moirai 2.0 R-small, Kronos-small, Random Forest and XGBoost. Random walks are benchmarks only.
 5. [Joint selection](05_joint_selection.ipynb) · Change one stock's model at a time until no single change improves index MAE. Compare 20 initialisations and 10 orders on 60 days from 10 October 2025 to 6 January 2026. Freeze the assignments and score two successive 125-day periods. Chronos 2 weights date from November 2025, after selection began. Removing this model reverses the result.
 
+6. [External covariates](06_covariates.ipynb) · [Interactive comparison](https://storstark3000.github.io/ibex35-forecasting/#covariates) · [Aggregate CSV](covariates.csv)
+
+EUR/USD and €STR reduced MAE from 162.14 to 159.96 for Chronos 2 and from 158.19 to 156.07 for Moirai. Both five-day block intervals include zero. Both gains reversed over the final 100 dates. The last close remained ahead at 154.20 over all 255 dates.
+
 ## Reproduce the public analysis
 
 Open [index.html](index.html) locally with JavaScript enabled. The site works offline. GitHub Pages serves the root of main.
 
-With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from seven CSV files. For the notebooks, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
+With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from eight CSV files. For the notebooks, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
 
-These five English notebooks reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
+These six English notebooks reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
 
 MAE averages absolute errors. RMSE takes the square root of the average squared error. Bias averages forecast minus actual. Savings subtract joint MAE from reference MAE. The original circular paired bootstrap used 10,000 resamples at block lengths 1, 3, 5, 10 and 20. Intervals do not adjust for multiple comparisons or model search.
 
