@@ -1,41 +1,53 @@
-# IBEX 35 · Forecasting the next close
+# Can foundation models improve the next IBEX 35 closing forecast?
 
-[Step-by-step methodology](METHODOLOGY.md) · [Explore the interactive study](https://storstark3000.github.io/ibex35-forecasting/) · [Inspect the main results](joint_selection.csv) · [Check the intervals](intervals.csv)
+[Read the study](https://storstark3000.github.io/ibex35-forecasting/) · [Contents](https://storstark3000.github.io/ibex35-forecasting/#contents) · [Data and methods](https://storstark3000.github.io/ibex35-forecasting/#methods) · [Findings](https://storstark3000.github.io/ibex35-forecasting/#guide) · [Technical methodology](METHODOLOGY.md)
 
-Does the best forecast for each stock make the best forecast for the index? This master's research project compares direct forecasts, constituent models and two ways to choose a model for each stock.
+This independent study asks whether a model can forecast the next closing level of Spain’s IBEX 35 more accurately than simply repeating the latest close. Time-series foundation models learn from many sequences before they see this index. We test whether those patterns transfer to a one-session forecast, then ask what changes when we adjust the model, add information or forecast the 35 stocks separately.
 
-| Strategy | Test MAE in index points · 250 days |
-|---|---:|
-| Uniform Random Forest | 152.76 |
-| Joint selection | 154.42 |
-| Individual selection | 155.02 |
-| Last close | 155.10 |
+## How to read the results
 
-Joint selection cut mean absolute error by **9.60% during selection and 0.39% during testing** relative to individual selection. The confidence interval for the test difference spans zero. The lowest observed error does not establish a persistent advantage. The study measures forecasting accuracy and makes no claims about trading returns.
+We observe 764 sessions from 2 January 2024 to 28 December 2026. After each close we forecast once, score against the next observed close and advance one session. Mean absolute error (MAE) is the average miss in index points. If the close is 17,080 and we predicted 17,050, that day contributes 30 points. Lower is better.
 
-## Research path
+| Question | Same-date comparison | Interpretation |
+|---|---|---|
+| Can pretrained models beat the last close? | 255 dates, 250 prior closes · Last close 154.20, TimesFM 2.5 157.57, Chronos-2 162.14 | Both models missed by more. |
+| Can extra inputs help? | 255 dates · Moirai 158.19 → 156.07 with EUR/USD and €STR | The gain reversed in the last 100 sessions. |
+| Does fine-tuning help? | 250 dates, 128 prior closes · Chronos-2 161.22 → 165.11 with LoRA | Direction accuracy also fell from 50.4% to 48.0%. Always predicting a rise scored 49.2%. |
+| Does forecasting stocks separately help? | 250 dates · Random Forest 157.90 directly, 152.76 through stocks, last close 155.10 | The stock approach had the smallest observed MAE in this comparison. |
+| Does joint model selection help? | 250 dates · Individual 155.02, joint 154.42 | The 9.60% selection gain shrank to 0.39%. The paired interval includes zero. |
 
-1. [Random walks](01_baselines.ipynb) · 764 sessions from 2 January 2024 to 28 December 2026. Forecast the next close using the previous close alone or adding the mean of past daily changes.
-2. [Model comparison](02_model_comparison.ipynb) · Compare TimesFM 2.5, Chronos 2 and baselines on the last 255 sessions. The separate appendix covers TimesFM 3 and Chronos 3 Base. They share only 15 post-release dates. Training overlap remains possible.
-3. [Lookback windows](03_windows.ipynb) · Compare 60, 125 and 250 prior observations for foundation models, changes for drift and training examples for trees. The first 155 sessions determine the choice. The last 100 had been seen in earlier analysis.
-4. [Constituents](04_constituents.ipynb) · Multiply the previous close by one plus the weighted sum of forecast returns. Historical weights are estimates. Corporate actions and membership changes matter. Candidate models include TimesFM 2.5, Chronos 2, Moirai 2.0 R-small, Kronos-small, Random Forest and XGBoost. Random walks are benchmarks only.
-5. [Joint selection](05_joint_selection.ipynb) · Change one stock's model at a time until no single change improves index MAE. Compare 20 initialisations and 10 orders on 60 days from 10 October 2025 to 6 January 2026. Freeze the assignments and score two successive 125-day periods. Chronos 2 weights date from November 2025, after selection began. Removing this model reverses the result.
+The 255 targets begin on 30 December 2025. The 250 targets begin on 7 January 2026. Both end on 28 December 2026. Compare like dates and input windows. The first 155 and final 100 direct dates describe stability. Stock assignments use 60 earlier sessions and remain fixed during evaluation. LoRA uses 514 earlier closes. Earlier analyses had already examined these outcomes, so there is no untouched final sample.
 
-6. [External covariates](06_covariates.ipynb) · [Interactive comparison](https://storstark3000.github.io/ibex35-forecasting/#covariates) · [Aggregate CSV](covariates.csv)
+## Reading order
 
-EUR/USD and €STR reduced MAE from 162.14 to 159.96 for Chronos 2 and from 158.19 to 156.07 for Moirai. Both five-day block intervals include zero. Both gains reversed over the final 100 dates. The last close remained ahead at 154.20 over all 255 dates.
+Each study links to the web explanation and its notebook. The notebook numbers are stable file identifiers.
 
-7. [Market breadth](07_breadth.ipynb) · [Interactive results](https://storstark3000.github.io/ibex35-forecasting/#breadth) · [Aggregate data](breadth.csv)
+1. [Does a recent trend improve on the last close?](https://storstark3000.github.io/ibex35-forecasting/#baseline) · [Notebook 01](01_baselines.ipynb)
+2. [Can pretrained models beat the benchmark?](https://storstark3000.github.io/ibex35-forecasting/#models) · [Notebook 02](02_model_comparison.ipynb)
+3. [How much history should a model see?](https://storstark3000.github.io/ibex35-forecasting/#index) · [Notebook 03](03_windows.ipynb)
+4. [Can Chronos-2 adapt to the IBEX 35?](https://storstark3000.github.io/ibex35-forecasting/#lora) · [Notebook 08](08_chronos2_lora.ipynb)
+5. [Do exchange rates and interest rates add information?](https://storstark3000.github.io/ibex35-forecasting/#covariates) · [Notebook 06](06_covariates.ipynb)
+6. [Does it matter how many stocks rise?](https://storstark3000.github.io/ibex35-forecasting/#breadth) · [Notebook 07](07_breadth.ipynb)
+7. [Can forecasts for individual stocks improve the index forecast?](https://storstark3000.github.io/ibex35-forecasting/#stocks) · [Notebook 04](04_constituents.ipynb)
+8. [Should we choose models for the whole index?](https://storstark3000.github.io/ibex35-forecasting/#test) · [Notebook 05](05_joint_selection.ipynb)
 
-Breadth reduced Chronos 2 MAE from 162.14 to 161.73 points but raised Moirai MAE from 158.19 to 168.27. Chronos 2 saved 1.88 points in the first 155 sessions and lost 1.86 in the final 100. The return gap was its best new input at 160.18, with a five-day block interval for savings of −2.08 to +6.79. None of the new variants beat the last close at 154.20 or improved on the prior EUR/USD and €STR pair for the same model across 255 sessions.
+[Robustness checks](https://storstark3000.github.io/ibex35-forecasting/#robust) · [Later releases](https://storstark3000.github.io/ibex35-forecasting/#appendix) · [Conclusions and limitations](https://storstark3000.github.io/ibex35-forecasting/#conclusions)
+
+Estimates depend on the sample and historical index weights. Pretraining overlap is possible. Removing Chronos-2 reverses the joint selection result. The studies do not establish persistent superiority or trading profits.
+
+### Public tables
+
+[Windows](windows.csv) · [Stocks](constituents.csv) · [Selection](joint_selection.csv) · [Paired intervals](intervals.csv) · [External inputs](covariates.csv) · [Breadth](breadth.csv) · [Later models](later_models.csv) · [Common dates](common.csv) · [TimesFM post-release](google.csv)
 
 ## Reproduce the public analysis
 
 Open [index.html](index.html) locally with JavaScript enabled. The site works offline. GitHub Pages serves the root of main.
 
-With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from nine CSV files. For the notebooks, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
+With Python 3.10 or later, run `python verify.py` from the repository root to verify the headline gains and paired savings and regenerate data.js from nine CSV files. For notebooks 01–07, optionally run `python -m pip install -r requirements.txt` and `jupyter lab` in a fresh environment. Run cells from the repository directory.
 
-These seven English notebooks reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
+Notebooks 01–07 reconstruct the analysis of published aggregates from the original research phases. They do not rerun training or inference. Rebuilding daily forecasts and bootstrap samples requires separately licensed market history, constituent weights, corporate actions, model checkpoints and the original daily prediction files. None are distributed here.
+
+**Notebook 08 (Spanish)** runs the actual fine-tuning and evaluation. Use a separate CPU environment with Jupyter and the versions listed in its first cell. Supply an authorised UTF-8 CSV named `IBEX35_20240102_20261228.csv` with columns `fecha,cierre` (ascending ISO dates and decimal points) in the working directory or set `IBEX_DIR`. The notebook uses local Amazon Chronos-2 weights under `.pesos/amazon/chronos-2` there or downloads the model from Hugging Face. Run all cells in order. It writes `predicciones.csv` in the working directory, replacing any existing file with that name.
 
 MAE averages absolute errors. RMSE takes the square root of the average squared error. Bias averages forecast minus actual. Savings subtract joint MAE from reference MAE. The original circular paired bootstrap used 10,000 resamples at block lengths 1, 3, 5, 10 and 20. Intervals do not adjust for multiple comparisons or model search.
 
