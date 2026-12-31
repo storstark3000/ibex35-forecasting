@@ -12,13 +12,13 @@ This independent study asks whether a model can forecast the next closing level 
 
 | Approach | What we use before evaluation | What we evaluate through 28 Dec 2026 |
 |---|---|---|
-| Direct · pretrained | 250 closing prices for the first input, 7 Jan–29 Dec 2025. The window rolls forward. Weights stay fixed. | **255 next closes** from 30 Dec 2025. The first 155 and final 100 show stability. |
+| Direct · pretrained | 250 closing prices for the first input, 7 Jan–29 Dec 2025. The window rolls forward. Weights stay fixed. | **255 next closes** from 30 Dec 2025. **30 Dec 2025 – 7 Aug 2026** (155 forecasts) and **10 Aug – 28 Dec 2026** (100 forecasts) show stability. |
 | Chronos-2 · LoRA | Train adapters on 514 closes, 2 Jan 2024–6 Jan 2026. Freeze the adapters. | **250 next closes** from 7 Jan 2026, using the latest 128 closes each day. |
 | Stock selection | Use 60 sessions, 10 Oct 2025–6 Jan 2026, to choose a model for each stock. Freeze the choices. | **250 next closes** from 7 Jan 2026, combining predicted stock returns. |
 
 **The five-session difference** is easiest to see at the year boundary. The same observations serve different purposes in separate experiments.
 
-| Experiment | 30 Dec | 31 Dec | 2 Jan | 5 Jan | 6 Jan | 7 Jan |
+| Experiment | 30 Dec 2025 | 31 Dec 2025 | 2 Jan 2026 | 5 Jan 2026 | 6 Jan 2026 | 7 Jan 2026 |
 |---|---|---|---|---|---|---|
 | Direct | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score |
 | LoRA | 🟠 Train | 🟠 Train | 🟠 Train | 🟠 Train | 🟠 Train | 🟢 Score |
