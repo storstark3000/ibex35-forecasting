@@ -2,12 +2,12 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBEX 35 · Forecasting the next close</title>
 <link rel="stylesheet" href="style.css">
-<header><nav><strong>▥ &nbsp; IBEX 35 <small>/ RESEARCH</small></strong><a href="#test">Test</a><a href="#index">Index</a><a href="#covariates">Covariates</a><a href="#breadth">Breadth</a><a href="#appendix">Appendix</a><a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/METHODOLOGY.md">Methodology</a><a class="git" href="https://github.com/storstark3000/ibex35-forecasting">GitHub ↗</a></nav></header>
+<header><nav><strong>▥ &nbsp; IBEX 35 <small>/ RESEARCH</small></strong><a href="#guide">Studies</a><a href="#test">Test</a><a href="#index">Index</a><a href="#covariates">Covariates</a><a href="#breadth">Breadth</a><a href="#lora">LoRA</a><a href="#appendix">Appendix</a><a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/METHODOLOGY.md">Methodology</a><a class="git" href="https://github.com/storstark3000/ibex35-forecasting">GitHub ↗</a></nav></header>
 <main>
 <div class="hero"><div><small>Quantitative research &nbsp; / &nbsp; 2024–2026</small>
 <h1>Can we predict the next close?</h1>
 <p>Choosing models jointly across stocks cut the index’s mean absolute error by <b>9.60%</b> compared with selecting a winner for each stock. Over the next 250 sessions, the advantage shrank to <b>0.39%</b>.</p>
-<a class="cta" href="#test">Explore the results ↓</a></div>
+<a class="cta" href="#guide">Explore the results ↓</a></div>
 <figure><small>Reduction in mean absolute error</small>
 <svg viewBox="0 0 360 236" role="img" aria-label="MAE reduction falls from 9.60% in selection to 0.39% in testing.">
 <defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#adf78b" stop-opacity=".45"/><stop offset="1" stop-color="#adf78b" stop-opacity="0"/></linearGradient></defs>
@@ -18,16 +18,29 @@
 <g fill="white" text-anchor="middle"><g font-size="27" font-weight="bold"><text x="64" y="46">9.60%</text><text x="297" y="151">0.39%</text></g>
 <g font-size="14"><text x="56" y="205">Selection</text><text x="304" y="205">Test</text><text x="56" y="224">60 days</text><text x="304" y="224">250 days</text></g></g></svg>
 <figcaption>Joint vs individual selection · Two periods</figcaption></figure></div>
+<section id="guide"><small>Research guide / One session ahead</small><h2>What worked across the experiments?</h2>
+<p>Our strongest result came from combining Random Forest forecasts for individual stocks. Simply repeating the last close remained hard to beat using the index alone.</p>
+<p>Mean absolute error (MAE) is the average distance from the actual close in index points. Lower is better. Compare methods within each test. The 255-day series starts on 30 December 2025 and the 250-day series on 7 January 2026. Both end on 28 December 2026.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:1.5rem 2.5rem">
+<article><small>Study 01</small><h3>Does adding a trend help?</h3><p>Over 255 sessions, repeating the last close missed by 154.20 points on average. Adding the average change from 250 days raised the error to 155.42.</p><a href="#index">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/01_baselines.ipynb">Notebook ↗</a></article>
+<article><small>Study 02</small><h3>Can pretrained models beat that?</h3><p>With 250 closes as input, TimesFM 2.5 scored 157.57 and Chronos-2 scored 162.14. Both trailed the simple forecast on the same 255 dates.</p><a href="#index">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/02_model_comparison.ipynb">Notebook ↗</a></article>
+<article><small>Study 03</small><h3>How much history should we use?</h3><p>We tried 60, 125 and 250 observations. Moirai improved from 175.11 to 158.19 as history grew. Kronos went from 162.48 to 367.18. Neither trees nor extra price fields beat 154.20.</p><a href="#index">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/03_windows.ipynb">Notebook ↗</a></article>
+<article><small>Study 04</small><h3>Does forecasting stocks separately help?</h3><p>On 250 dates, Random Forest scored 157.90 on the index and 152.76 when combining stock forecasts. The latter also beat the last close at 155.10. TimesFM 2.5 saw no such gain.</p><a href="#stocks">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/04_constituents.ipynb">Notebook ↗</a></article>
+<article><small>Study 05</small><h3>Should we choose models together?</h3><p>Optimising the whole index edged out picking a winner per stock, 154.42 against 155.02. The result reversed when we excluded Chronos-2.</p><a href="#test">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/05_joint_selection.ipynb">Notebook ↗</a></article>
+<article><small>Study 06</small><h3>Do currencies and rates help?</h3><p>Adding EUR/USD and €STR brought Moirai down to 156.07 over 255 dates. The gain disappeared in the final 100 sessions.</p><a href="#covariates">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/06_covariates.ipynb">Notebook ↗</a></article>
+<article><small>Study 07</small><h3>Does it matter how many stocks rise?</h3><p>Counting rising stocks barely changed Chronos-2 error, from 162.14 to 161.73 over 255 dates. Moirai got worse.</p><a href="#breadth">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/07_breadth.ipynb">Notebook ↗</a></article>
+<article><small>Study 08</small><h3>Can we train Chronos-2 on the IBEX itself?</h3><p>Fine-tuning raised error from 161.22 to 165.11 over 250 dates. Directional accuracy fell from 50.4% to 48.0%.</p><a href="#lora">Results ↓</a> · <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/08_chronos2_lora.ipynb">Notebook ↗</a></article>
+</div><p><a href="#robust">How reliable are the differences?</a> · <a href="#appendix">Newer models and short samples</a></p></section>
 <section id="test"><small>01 / Stock selection</small><h2>What happens after we freeze the choices?</h2>
 <p>Each stock had six candidate models. Individual selection minimises each stock’s error. Joint selection changes one stock’s model at a time to minimise index error. After 60 selection days, we froze the assignments for 7 January to 28 December 2026.</p>
 <div id="joint"></div>
 <p>Using Random Forest for every stock gave the lowest mean absolute error (MAE) among these strategies over 250 days. Repeating the previous close beat joint selection on root mean squared error (RMSE), which penalises large misses more heavily. Positive bias means overprediction.</p>
 </section>
-<section><small>02 / Robustness</small><h2>How much could be chance?</h2>
+<section id="robust"><small>02 / Robustness</small><h2>How much could be chance?</h2>
 <p>Joint selection beat individual selection on 121 of 250 days and saved 0.61 index points on average. For this comparison, the 95% interval includes zero at all five block lengths.</p>
 <div id="rob"></div>
-<p>We resampled paired daily differences in absolute error in circular blocks 10,000 times. These descriptive intervals do not adjust for multiple comparisons or the search across 200 starting configurations and update orders. Excluding Chronos 2 reverses the advantage over individual selection.</p></section>
-<section><small>03 / Constituents</small><h2>One index, two ways to forecast it</h2>
+<p>We resampled paired daily differences in absolute error in circular blocks 10,000 times. These descriptive intervals do not adjust for multiple comparisons or the search across 200 starting configurations and update orders. Changing only the update order moved joint MAE from 154.42 to 157.89. Changing only the starting assignment gave 154.18 to 158.84. Both ranges exceed the 0.61-point gain. Excluding Chronos 2 reverses the advantage over individual selection.</p></section>
+<section id="stocks"><small>03 / Constituents</small><h2>One index, two ways to forecast it</h2>
 <p>The direct approach forecasts the index itself. The uniform approach uses one model family across all stocks and combines their predicted returns using estimated historical weights. With realised returns, reconstruction error averaged 0.058 points in absolute terms.</p><div id="parts"></div>
 <p>The sample covers 36 distinct stocks with 35 active each day. The later entrant received an assignment based on the original selection window. The reconstruction accounts for special dividends.</p></section>
 <section id="index"><small>04 / Separate experiment</small><h2>Does more history help?</h2>
@@ -47,6 +60,16 @@
 <section id="breadth"><small>06 / Market breadth</small><h2>Does a broad rally tell us more?</h2>
 <p>On 9 of 127 rising days, fewer than half of the 35 stocks advanced. We tested the percentage rising, the gap between the index and an equally weighted basket, and the change in the lagged €STR rate. The same 255 targets and 250 prior sessions apply.</p>
 <div id="breadthResults"></div><p>Breadth reduced Chronos 2 MAE from 162.14 to 161.73 points but raised Moirai MAE from 158.19 to 168.27. Chronos 2 saved 1.88 points in the first 155 sessions and lost 1.86 in the final 100. The return gap was its best new input at 160.18, with a five-day block interval for savings of −2.08 to +6.79. None of the new variants beat the last close at 154.20 or improved on the prior EUR/USD and €STR pair for the same model across 255 sessions.</p><p><a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/07_breadth.ipynb">Explore the breadth notebook ↗</a></p></section>
+<section id="lora"><small>07 / Fine-tuning · 250 sessions</small><h2>Can Chronos-2 learn from IBEX closes?</h2>
+<p>Fine-tuning increased the average miss by <b>3.89 points</b>. Repeating the previous close still gave the smallest error. <a href="https://github.com/storstark3000/ibex35-forecasting/blob/main/08_chronos2_lora.ipynb">Open the executed LoRA notebook ↗</a></p>
+<div><table><caption>Next close · 7 January to 28 December 2026</caption><thead><tr><th scope="col">Forecast</th><th scope="col">MAE ↓</th><th scope="col">Direction ↑</th></tr></thead><tbody>
+<tr><th scope="row">Last close</th><td class="best">155.10</td><td>—</td></tr>
+<tr><th scope="row">Chronos-2</th><td>161.22</td><td class="best">50.4%</td></tr>
+<tr><th scope="row">Chronos-2 + LoRA</th><td>165.11</td><td>48.0%</td></tr>
+<tr><th scope="row">Always up</th><td>—</td><td>49.2%</td></tr></tbody></table></div>
+<p>Up was the most frequent direction in training. Always predicting a rise got 123 days right. The original model got 126 right and the tuned model 120. An unchanged close counts as no rise.</p>
+<p>LoRA trains small additions to a frozen model. We trained them for 12 steps on the first 514 closes. Both versions used the same 128 prior closes each day, without stocks or external inputs. This differs from the 250-close comparison above.</p>
+<p><b>Exploratory only.</b> We fixed one configuration before scoring. Earlier studies had already examined all 250 dates. No untouched period remained to confirm the result.</p><a href="#guide">Back to all studies ↑</a></section>
 <section id="appendix"><small>Exploratory appendix / Later releases</small><h2>Just 15 days in common</h2>
 <p>TimesFM 3 was released on 28 August 2026. A single training cutoff could not be verified. Chronos 3 Base was released on 6 December and reports a January 2025 training cutoff. Only 15 sessions follow both releases, from 7 to 28 December.</p><div id="modern"></div>
 <h2>External inputs after release</h2><p>The 250-close experiment below keeps later versions separate. The 15-day interval is particularly sensitive to individual observations. The 85-day comparison is available only for TimesFM 3.</p><div id="externalLater"></div><p>On the 15 common dates the EUR/USD and €STR pair changed MAE for Chronos 3 Base from 142.53 to 137.98 and for TimesFM 3 from 114.12 to 123.68. Across the 85 post-release dates for Google, the same comparison moved TimesFM 3 from 159.42 to 161.17. These samples are too short to establish a reliable advantage.</p>
