@@ -4,6 +4,26 @@
 
 This independent study asks whether a model can forecast the next closing level of Spain’s IBEX 35 more accurately than simply repeating the latest close. Time-series foundation models learn from many sequences before they see this index. We test whether those patterns transfer to a one-session forecast, then ask what changes when we adjust the model, add information or forecast the 35 stocks separately.
 
+## From observed history to the next close
+
+[See the three timelines and the five-day close-up](https://storstark3000.github.io/ibex35-forecasting/#timeline)
+
+**Every forecast uses information through one close to predict the next IBEX 35 closing level in points.** Once we observe that next close, we score the forecast and advance one session.
+
+| Approach | What we use before evaluation | What we evaluate through 28 Dec 2026 |
+|---|---|---|
+| Direct · pretrained | 250 closing prices for the first input, 7 Jan–29 Dec 2025. The window rolls forward. Weights stay fixed. | **255 next closes** from 30 Dec 2025. The first 155 and final 100 show stability. |
+| Chronos-2 · LoRA | Train adapters on 514 closes, 2 Jan 2024–6 Jan 2026. Freeze the adapters. | **250 next closes** from 7 Jan 2026, using the latest 128 closes each day. |
+| Stock selection | Use 60 sessions, 10 Oct 2025–6 Jan 2026, to choose a model for each stock. Freeze the choices. | **250 next closes** from 7 Jan 2026, combining predicted stock returns. |
+
+**The five-session difference** is easiest to see at the year boundary. The same observations serve different purposes in separate experiments.
+
+| Experiment | 30 Dec | 31 Dec | 2 Jan | 5 Jan | 6 Jan | 7 Jan |
+|---|---|---|---|---|---|---|
+| Direct | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score | 🟢 Score |
+| LoRA | 🟠 Train | 🟠 Train | 🟠 Train | 🟠 Train | 🟠 Train | 🟢 Score |
+| Stocks | 🟣 Select | 🟣 Select | 🟣 Select | 🟣 Select | 🟣 Select | 🟢 Score |
+
 ## How to read the results
 
 We observe 764 sessions from 2 January 2024 to 28 December 2026. After each close we forecast once, score against the next observed close and advance one session. Mean absolute error (MAE) is the average miss in index points. If the close is 17,080 and we predicted 17,050, that day contributes 30 points. Lower is better.
