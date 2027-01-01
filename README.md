@@ -15,6 +15,22 @@ Can a model predict the next close more accurately than the last observed price?
 
 This independent study asks whether a model can forecast the next closing level of Spain’s IBEX 35 more accurately than simply repeating the latest close. Time-series foundation models learn from many sequences before they see this index. We test whether those patterns transfer to a one-session forecast, then ask what changes when we adjust the model, add information or forecast the 35 stocks separately.
 
+### Daily direction and price error
+
+[Explore the 17 comparisons](https://storstark3000.github.io/ibex35-forecasting/#direction) · [Download the daily directional scores](daily_direction.csv)
+
+Each hit compares the predicted and actual move from the previous close. Rises and falls count correct calls over the number of observed moves of that kind. The last close has no directional prediction. The 250-session evaluations exclude the first five direct targets.
+
+| Daily forecast | Hits | Accuracy | Rises | Falls | MAE |
+|---|---:|---:|---:|---:|---:|
+| TimesFM 2.5 · 60 closes | 140/255 | 54.9% | 89/127 | 51/128 | 160.66 |
+| TimesFM 2.5 · 125 closes | 139/255 | 54.5% | 85/127 | 54/128 | 157.56 |
+| Moirai · breadth and gap | 145/255 | 56.9% | 69/127 | 76/128 | 174.32 |
+| Individual selection | 133/250 | 53.2% | 83/123 | 50/127 | 155.02 |
+| Joint selection | 130/250 | 52.0% | 86/123 | 44/127 | 154.42 |
+
+These examples show how the two metrics can diverge. Many variants were examined on the same dates, so the largest hit count is exploratory.
+
 ## From observed history to the next close
 
 [See the three timelines and the five-day close-up](https://storstark3000.github.io/ibex35-forecasting/#timeline)

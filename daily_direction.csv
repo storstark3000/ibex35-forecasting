@@ -1,0 +1,159 @@
+comparison,sessions,first_target,last_target,method,hits,accuracy_pct,rises_correct,rises_total,falls_correct,falls_total,mae
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Drift,127,49.8,127,127,0,128,155.42
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,TimesFM 2.5,130,50.98,67,127,63,128,157.57
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Chronos-2,117,45.88,51,127,66,128,162.14
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Moirai 2.0,137,53.73,99,127,38,128,158.19
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,RF close,121,47.45,88,127,33,128,158.1
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,XGB close,121,47.45,88,127,33,128,160.94
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,Kronos,129,50.59,33,127,96,128,367.18
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,RF OHLC,124,48.63,87,127,37,128,159.89
+Direct · 250 sessions of history,255,2025-12-30,2026-12-28,XGB OHLC,135,52.94,102,127,33,128,158.96
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Drift,125,49.02,121,127,4,128,155.87
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,TimesFM 2.5,139,54.51,85,127,54,128,157.56
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Chronos-2,127,49.8,68,127,59,128,158.66
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Moirai 2.0,137,53.73,84,127,53,128,159.48
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,RF close,132,51.76,91,127,41,128,158.28
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,XGB close,129,50.59,94,127,35,128,160.11
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,Kronos,126,49.41,93,127,33,128,178.86
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,RF OHLC,125,49.02,83,127,42,128,159.68
+Direct · 125 sessions of history,255,2025-12-30,2026-12-28,XGB OHLC,128,50.2,87,127,41,128,160.38
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Drift,119,46.67,79,127,40,128,156.52
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,TimesFM 2.5,140,54.9,89,127,51,128,160.66
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Chronos-2,132,51.76,69,127,63,128,160.52
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Moirai 2.0,135,52.94,73,127,62,128,175.11
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,RF close,136,53.33,83,127,53,128,162.19
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,XGB close,136,53.33,83,127,53,128,164.71
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,Kronos,135,52.94,83,127,52,128,162.48
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,RF OHLC,129,50.59,77,127,52,128,158.82
+Direct · 60 sessions of history,255,2025-12-30,2026-12-28,XGB OHLC,128,50.2,81,127,47,128,163.46
+Stock aggregation,250,2026-01-07,2026-12-28,Always up,123,49.2,123,123,0,127,
+Stock aggregation,250,2026-01-07,2026-12-28,Always down,127,50.8,0,123,127,127,
+Stock aggregation,250,2026-01-07,2026-12-28,Last close,,,,123,,127,155.1
+Stock aggregation,250,2026-01-07,2026-12-28,TimesFM 2.5 · stocks,127,50.8,69,123,58,127,161.99
+Stock aggregation,250,2026-01-07,2026-12-28,TimesFM 2.5 · direct,137,54.8,86,123,51,127,161.86
+Stock aggregation,250,2026-01-07,2026-12-28,Chronos-2 · stocks,125,50.0,75,123,50,127,160.92
+Stock aggregation,250,2026-01-07,2026-12-28,Chronos-2 · direct,129,51.6,66,123,63,127,161.94
+Stock aggregation,250,2026-01-07,2026-12-28,Moirai · stocks,117,46.8,41,123,76,127,168.59
+Stock aggregation,250,2026-01-07,2026-12-28,Moirai · direct,131,52.4,69,123,62,127,176.44
+Stock aggregation,250,2026-01-07,2026-12-28,Kronos · stocks,128,51.2,96,123,32,127,157.06
+Stock aggregation,250,2026-01-07,2026-12-28,Kronos · direct,132,52.8,81,123,51,127,163.36
+Stock aggregation,250,2026-01-07,2026-12-28,RF · stocks,132,52.8,81,123,51,127,152.76
+Stock aggregation,250,2026-01-07,2026-12-28,RF · direct,131,52.4,87,123,44,127,157.9
+Stock aggregation,250,2026-01-07,2026-12-28,XGB · stocks,137,54.8,83,123,54,127,154.19
+Stock aggregation,250,2026-01-07,2026-12-28,XGB · direct,132,52.8,89,123,43,127,159.79
+Model selection,250,2026-01-07,2026-12-28,Always up,123,49.2,123,123,0,127,
+Model selection,250,2026-01-07,2026-12-28,Always down,127,50.8,0,123,127,127,
+Model selection,250,2026-01-07,2026-12-28,Last close,,,,123,,127,155.1
+Model selection,250,2026-01-07,2026-12-28,Joint,130,52.0,86,123,44,127,154.42
+Model selection,250,2026-01-07,2026-12-28,Individual,133,53.2,83,123,50,127,155.02
+Model selection,250,2026-01-07,2026-12-28,Uniform RF,132,52.8,81,123,51,127,152.76
+Model selection,250,2026-01-07,2026-12-28,Drift 60,115,46.0,75,123,40,127,157.84
+Model selection,250,2026-01-07,2026-12-28,Drift 250,123,49.2,123,123,0,127,156.61
+Model selection,250,2026-01-07,2026-12-28,Joint without Chronos-2,128,51.2,83,123,45,127,155.37
+Model selection,250,2026-01-07,2026-12-28,Individual without Chronos-2,135,54.0,81,123,54,127,154.32
+Fine-tuning · 128 closes,250,2026-01-07,2026-12-28,Always up,123,49.2,123,123,0,127,
+Fine-tuning · 128 closes,250,2026-01-07,2026-12-28,Always down,127,50.8,0,123,127,127,
+Fine-tuning · 128 closes,250,2026-01-07,2026-12-28,Last close,,,,123,,127,155.1
+Fine-tuning · 128 closes,250,2026-01-07,2026-12-28,Chronos-2,126,50.4,60,123,66,127,161.22
+Fine-tuning · 128 closes,250,2026-01-07,2026-12-28,Chronos-2 LoRA,120,48.0,90,123,30,127,165.11
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,Base,117,45.88,51,127,66,128,162.14
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,USD,122,47.84,45,127,77,128,161.37
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,€STR,125,49.02,63,127,62,128,161.9
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,GBP,121,47.45,49,127,72,128,160.42
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,USD + €STR,116,45.49,46,127,70,128,159.96
+FX and rates · Chronos-2,255,2025-12-30,2026-12-28,All three,115,45.1,44,127,71,128,160.07
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,Base,137,53.73,99,127,38,128,158.19
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,USD,130,50.98,84,127,46,128,168.61
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,€STR,134,52.55,97,127,37,128,156.13
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,GBP,135,52.94,87,127,48,128,167.92
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,USD + €STR,133,52.16,70,127,63,128,156.07
+FX and rates · Moirai 2.0,255,2025-12-30,2026-12-28,All three,138,54.12,61,127,77,128,160.39
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,Base,130,50.98,67,127,63,128,157.57
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,Intercept,128,50.2,80,127,48,128,158.15
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,USD,134,52.55,83,127,51,128,157.98
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,€STR,122,47.84,79,127,43,128,166.55
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,GBP,126,49.41,78,127,48,128,158.56
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,USD + €STR,132,51.76,82,127,50,128,166.28
+FX and rates · TimesFM 2.5 Ridge,255,2025-12-30,2026-12-28,All three,130,50.98,82,127,48,128,166.78
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,Base,130,50.98,67,127,63,128,157.57
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,Intercept,128,50.2,126,127,2,128,308.32
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,USD,124,48.63,123,127,1,128,310.69
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,€STR,123,48.24,112,127,11,128,537.22
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,GBP,127,49.8,125,127,2,128,312.9
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,USD + €STR,125,49.02,113,127,12,128,541.62
+FX and rates · TimesFM 2.5 XReg,255,2025-12-30,2026-12-28,All three,122,47.84,111,127,11,128,544.11
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,Base,125,49.02,107,127,18,128,159.4
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,USD,122,47.84,93,127,29,128,160.48
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,€STR,128,50.2,84,127,44,128,157.72
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,GBP,119,46.67,90,127,29,128,160.33
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,USD + €STR,124,48.63,94,127,30,128,160.66
+FX and rates · Chronos-3,255,2025-12-30,2026-12-28,All three,123,48.24,95,127,28,128,160.66
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,Base,130,50.98,102,127,28,128,156.37
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,USD,120,47.06,90,127,30,128,156.94
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,€STR,132,51.76,98,127,34,128,156.23
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,GBP,129,50.59,98,127,31,128,156.52
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,USD + €STR,130,50.98,102,127,28,128,155.77
+FX and rates · TimesFM 3,255,2025-12-30,2026-12-28,All three,123,48.24,100,127,23,128,156.77
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Base,117,45.88,51,127,66,128,162.14
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Breadth,118,46.27,40,127,78,128,161.73
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Gap,118,46.27,46,127,72,128,160.18
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Change in €STR,121,47.45,40,127,81,128,160.33
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,Breadth + gap,122,47.84,41,127,81,128,162.01
+Breadth · Chronos-2,255,2025-12-30,2026-12-28,All three,122,47.84,41,127,81,128,160.91
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Base,137,53.73,99,127,38,128,158.19
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Breadth,141,55.29,87,127,54,128,168.27
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Gap,136,53.33,90,127,46,128,166.29
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Change in €STR,142,55.69,78,127,64,128,159.65
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,Breadth + gap,145,56.86,69,127,76,128,174.32
+Breadth · Moirai 2.0,255,2025-12-30,2026-12-28,All three,141,55.29,69,127,72,128,167.75
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,Drift,127,49.8,127,127,0,128,155.42
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,TimesFM 3,130,50.98,102,127,28,128,156.37
+Later models · 250 sessions of history,255,2025-12-30,2026-12-28,Chronos-3,125,49.02,107,127,18,128,159.4
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,Drift,125,49.02,121,127,4,128,155.87
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,TimesFM 3,140,54.9,85,127,55,128,158.16
+Later models · 125 sessions of history,255,2025-12-30,2026-12-28,Chronos-3,128,50.2,95,127,33,128,157.45
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,Always up,127,49.8,127,127,0,128,
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,Always down,128,50.2,0,127,128,128,
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,Last close,,,,127,,128,154.2
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,Drift,119,46.67,79,127,40,128,156.52
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,TimesFM 3,142,55.69,85,127,57,128,159.96
+Later models · 60 sessions of history,255,2025-12-30,2026-12-28,Chronos-3,124,48.63,75,127,49,128,158.04
