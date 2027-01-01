@@ -1,6 +1,17 @@
-# Can foundation models improve the next IBEX 35 closing forecast?
+# IBEX 35 · Daily and monthly forecasting
 
-[Read the study](https://storstark3000.github.io/ibex35-forecasting/) · [Contents](https://storstark3000.github.io/ibex35-forecasting/#contents) · [Data and methods](https://storstark3000.github.io/ibex35-forecasting/#methods) · [Findings](https://storstark3000.github.io/ibex35-forecasting/#guide) · [Technical methodology](METHODOLOGY.md)
+Can a model predict the next close more accurately than the last observed price? Does a smaller error also mean a better call on direction? This independent study asks both questions at two frequencies.
+
+| Choose a study | Target and sample | Start here |
+|---|---|---|
+| **[Daily](https://storstark3000.github.io/ibex35-forecasting/)** | Next trading session · 255 direct or 250 matched sessions | [Eight experiments](#daily-study) · [Methods](METHODOLOGY.md) |
+| **[Monthly](https://storstark3000.github.io/ibex35-forecasting/monthly.html)** | One and two months ahead · 60 and 59 forecasts | [Research report](MONTHLY.md) · [Results](monthly_results.csv) · [Stocks](monthly_stocks.csv) |
+
+**Main finding.** The daily last close is hard to beat. At one month, correcting TimesFM 2.5 reduced mean absolute error from 400 to 366 points but reduced correct directions from 41 to 37 out of 60. Forecasting each stock separately did not improve one-month index direction. Both samples have been explored repeatedly. Compare methods within each sample, since raw errors across horizons measure different tasks.
+
+## Daily study
+
+[Daily study](https://storstark3000.github.io/ibex35-forecasting/) · [Contents](https://storstark3000.github.io/ibex35-forecasting/#contents) · [Data and methods](https://storstark3000.github.io/ibex35-forecasting/#methods) · [Findings](https://storstark3000.github.io/ibex35-forecasting/#guide) · [Technical methodology](METHODOLOGY.md)
 
 This independent study asks whether a model can forecast the next closing level of Spain’s IBEX 35 more accurately than simply repeating the latest close. Time-series foundation models learn from many sequences before they see this index. We test whether those patterns transfer to a one-session forecast, then ask what changes when we adjust the model, add information or forecast the 35 stocks separately.
 
@@ -59,7 +70,7 @@ Estimates depend on the sample and historical index weights. Pretraining overlap
 
 [Windows](windows.csv) · [Stocks](constituents.csv) · [Selection](joint_selection.csv) · [Paired intervals](intervals.csv) · [External inputs](covariates.csv) · [Breadth](breadth.csv) · [Later models](later_models.csv) · [Common dates](common.csv) · [TimesFM post-release](google.csv)
 
-## Reproduce the public analysis
+## Reproduce the daily analysis
 
 Open [index.html](index.html) locally with JavaScript enabled. The site works offline. GitHub Pages serves the root of main.
 

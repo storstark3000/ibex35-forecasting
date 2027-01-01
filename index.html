@@ -35,9 +35,11 @@ footer{justify-content:space-between;font-size:.92rem;border-top:1px solid #cedb
 .periods .zoom h4{margin:0}.zoom table{font-size:15px;min-width:500px}.zoom th,.zoom td{text-align:center}.zoom th:first-child{text-align:left}
 .zoom td{background:#d4ede4;color:#064c40;font-weight:600;border:3px solid #f3f6f2}.zoom .fit{background:#f4e3d1;color:#64370e}.zoom .pick{background:#e8dff2;color:#593472}
 @media(max-width:940px){.phases{grid-template-columns:1fr}.phases .double{grid-column:auto}.phases article{padding:10px 12px}.phases span{margin:2px 0;font-size:17px}.periods .zoom{padding:10px}.zoom table{min-width:0;font-size:12px}.zoom td,.zoom th{padding:6px 2px}}
+
+.switch{display:flex;width:fit-content;gap:3px;padding:4px;background:#dce8df;border-radius:32px;margin:24px 0 0}.switch a{padding:7px 21px;border-radius:30px;font-size:15px}.switch [aria-current]{background:#103d37;color:white}.switch+.hero{padding-top:32px}
 </style></head>
 <body id="top"><header><nav aria-label="Main"><strong><a href="#top">IBEX 35</a></strong><a href="#contents">Contents</a><a href="#methods">Methods</a><a href="#guide">Findings</a><a href="#lora" class="wide">LoRA</a><a href="#resources" class="wide">Notebooks</a><a class="git wide" href="https://github.com/storstark3000/ibex35-forecasting">GitHub ↗</a></nav></header>
-<main><div class="hero"><div><small>Independent research / Spain · 2024–2026</small>
+<main><nav class="switch" aria-label="Forecast frequency"><a href="./" aria-current="page">Daily</a><a href="monthly.html">Monthly</a></nav><div class="hero"><div><small>Independent research / Spain · 2024–2026</small>
 <h1>Can foundation models improve the next IBEX 35 closing forecast?</h1>
 <p>The IBEX 35 tracks 35 liquid stocks traded in Spain. At the end of each trading session, we ask how many points the index will show at the next close. Our benchmark predicts that the next close will equal today’s.</p>
 <p>A time-series foundation model learns patterns across many sequences during pretraining. If those patterns transfer to this market, the model may recognise changes that a forecast based on one price misses.</p>
