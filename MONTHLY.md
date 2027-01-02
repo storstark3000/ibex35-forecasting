@@ -77,6 +77,26 @@ We tried two distinct adjustments. For Chronos-2, we trained small low-rank adap
 
 LoRA increased error at both horizons. Corrected TimesFM reduced error relative to the last close by 11.7% at one month and 10.9% at two. At one month it lost 8.01 points against the last close in the first 30 forecasts and gained 105.38 in the remaining 30. The average hides this concentration.
 
+### Which movements did Chronos-2 catch?
+
+Both versions used the same 120 monthly closes at each forecast date. Hits count correct directions relative to the last known close. Rises and Falls show correct calls out of all actual moves in each direction. MAE measures the average absolute error in index points.
+
+#### One month · 30 Dec 2021 to 30 Nov 2026
+
+| Method | Hits | Accuracy | Rises | Falls | MAE |
+|---|---:|---:|---:|---:|---:|
+| Chronos-2 | 30/60 | 50.0% | 16/36 | 14/24 | 425.91 |
+| Chronos-2 with LoRA | 29/60 | 48.3% | 10/36 | 19/24 | 442.20 |
+
+#### Two months · 31 Jan 2022 to 30 Nov 2026
+
+| Method | Hits | Accuracy | Rises | Falls | MAE |
+|---|---:|---:|---:|---:|---:|
+| Chronos-2 | 26/59 | 44.1% | 17/38 | 9/21 | 673.08 |
+| Chronos-2 with LoRA | 25/59 | 42.4% | 13/38 | 12/21 | 696.05 |
+
+LoRA caught five more falls but six fewer rises at one month. At two months it caught three more falls but four fewer rises. That cost one hit at each horizon. Always predicting a rise would have scored 36/60 and 38/59 respectively. These dates had already been explored.
+
 ## What do external signals add?
 
 We tested changes in USD and GBP exchange rates against the euro, the €STR overnight rate, USD with €STR and all three together where available. Currency inputs use log changes multiplied by 100. We used the previous available observation for exchange rates and one additional observation of delay for €STR. Missing early rate history limits the available model combinations.
