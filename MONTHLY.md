@@ -8,6 +8,13 @@ Can ten years of monthly observations help predict the next two month-end closes
 
 At one month, uncorrected TimesFM 2.5 got 41 of 60 directions right, five more than always predicting a rise. Correcting its recent errors reduced mean absolute error by 33.63 points but cost four correct calls. Combining individual stock forecasts did not improve one-month direction for any of the three methods tested.
 
+## TimesFM 2.5 · additional LoRA experiment
+
+Monthly LoRA changed the estimated levels but none of the directions. MAE fell by 0.78 points at one month and 1.15 at two. At two months, both versions still missed by more than the last close. The mean error correction tested separately had a larger effect on MAE.
+
+[Paired experiment and instructions](TIMESFM_LORA.md) · [Code](timesfm_lora.py) · [Results](timesfm_lora.csv)
+
+
 ## What was known at each forecast?
 
 We took the last trading close of each month from December 2011 through November 2026. These 180 observations represent fifteen years. We forecast from the end of each month, using a moving window of up to 120 closes. We never update a two-month forecast with the intervening month’s outcome.

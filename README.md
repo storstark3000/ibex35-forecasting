@@ -9,6 +9,13 @@ Can a model predict the next close more accurately than the last observed price?
 
 **Main finding.** The daily last close is hard to beat. At one month, correcting TimesFM 2.5 reduced mean absolute error from 400 to 366 points but reduced correct directions from 41 to 37 out of 60. Forecasting each stock separately did not improve one-month index direction. Both samples have been explored repeatedly. Compare methods within each sample, since raw errors across horizons measure different tasks.
 
+## TimesFM 2.5 · additional LoRA experiment
+
+Daily LoRA reduced correct directions from 130 to 129. It caught eight more rises and nine fewer falls. Seventeen forecasts switched direction. MAE increased by 0.35 points. The 95% block interval for savings versus the original ranges from −1.24 to +0.54 points. Monthly LoRA changed the estimated levels but none of the directions. MAE fell by 0.78 points at one month and 1.15 at two. At two months, both versions still missed by more than the last close. The mean error correction tested separately had a larger effect on MAE.
+
+[Paired experiment and instructions](TIMESFM_LORA.md) · [Code](timesfm_lora.py) · [Results](timesfm_lora.csv)
+
+
 ## Daily study
 
 [Daily study](https://storstark3000.github.io/ibex35-forecasting/) · [Contents](https://storstark3000.github.io/ibex35-forecasting/#contents) · [Data and methods](https://storstark3000.github.io/ibex35-forecasting/#methods) · [Findings](https://storstark3000.github.io/ibex35-forecasting/#guide) · [Technical methodology](METHODOLOGY.md)
@@ -63,7 +70,7 @@ We observe 764 sessions from 2 January 2024 to 28 December 2026. After each clos
 | Does forecasting stocks separately help? | 250 dates · Random Forest 157.90 directly, 152.76 through stocks, last close 155.10 | The stock approach had the smallest observed MAE in this comparison. |
 | Does joint model selection help? | 250 dates · Individual 155.02, joint 154.42 | The 9.60% selection gain shrank to 0.39%. The paired interval includes zero. |
 
-The 255 targets begin on 30 December 2025. The 250 targets begin on 7 January 2026. Both end on 28 December 2026. Compare like dates and input windows. The first 155 and final 100 direct dates describe stability. Stock assignments use 60 earlier sessions and remain fixed during evaluation. LoRA uses 514 earlier closes. Earlier analyses had already examined these outcomes, so there is no untouched final sample.
+The 255 targets begin on 30 December 2025. The 250 targets begin on 7 January 2026. Both end on 28 December 2026. Compare like dates and input windows. The first 155 and final 100 direct dates describe stability. Stock assignments use 60 earlier sessions and remain fixed during evaluation. Chronos-2 LoRA uses 514 earlier closes. Earlier analyses had already examined these outcomes, so there is no untouched final sample.
 
 ## Reading order
 
